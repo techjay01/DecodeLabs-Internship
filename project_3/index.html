@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaPulse — Interactive Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav__logo">Nova<span>Pulse</span></div>
+    <div class="nav__actions">
+      <button class="js-theme-toggle theme-toggle" aria-label="Toggle dark mode">
+        <span class="theme-toggle__icon">☀️</span>
+      </button>
+      <button class="js-nav-toggle nav-hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <ul class="nav__links js-nav-menu">
+      <li><a href="#counter">Counter</a></li>
+      <li><a href="#quiz">Quiz</a></li>
+      <li><a href="#tasks">Tasks</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero__tag js-tag">⚡ Interactive Web Elements — Project 3</div>
+    <h1 class="hero__title">Engineering the<br /><em>Client-Side</em><br />Nervous System</h1>
+    <p class="hero__sub">DOM manipulation · Event listeners · State management · Dynamic UI</p>
+    <div class="hero__stats">
+      <div class="stat"><span class="js-visitor-count stat__num">0</span><span class="stat__label">Visitors</span></div>
+      <div class="stat"><span class="js-interaction-count stat__num">0</span><span class="stat__label">Interactions</span></div>
+      <div class="stat"><span class="js-uptime stat__num">0s</span><span class="stat__label">Uptime</span></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- SECTION 1: COUNTER -->
+    <section id="counter" class="section">
+      <div class="section__label">01 / State Management</div>
+      <h2 class="section__title">The Counter</h2>
+      <p class="section__desc">State stored in a JS variable. Every click mutates state and re-renders the output.</p>
+      <div class="counter-widget">
+        <button class="js-counter-dec btn btn--ghost counter__btn">−</button>
+        <div class="counter__display">
+          <span class="js-counter-value counter__value">0</span>
+          <span class="js-counter-label counter__sublabel">neutral</span>
+        </div>
+        <button class="js-counter-inc btn btn--ghost counter__btn">+</button>
+      </div>
+      <button class="js-counter-reset btn btn--outline counter__reset">Reset</button>
+    </section>
+
+    <!-- SECTION 2: QUIZ -->
+    <section id="quiz" class="section">
+      <div class="section__label">02 / Conditional Logic</div>
+      <h2 class="section__title">DOM Quiz</h2>
+      <p class="section__desc">Answer questions to earn your DecodeLabs badge. JavaScript validates and gives feedback.</p>
+      <div class="quiz-widget">
+        <div class="js-quiz-body quiz__body">
+          <!-- Injected by JS -->
+        </div>
+        <div class="js-quiz-result quiz__result is-hidden"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TASK LIST -->
+    <section id="tasks" class="section">
+      <div class="section__label">03 / Dynamic Content</div>
+      <h2 class="section__title">Task Manager</h2>
+      <p class="section__desc">Add tasks, mark them done, delete them. All via createElement + classList.</p>
+      <div class="task-widget">
+        <div class="task__input-row">
+          <input class="js-task-input task__input" type="text" placeholder="Add a task…" maxlength="60" />
+          <button class="js-task-add btn btn--primary">Add</button>
+        </div>
+        <ul class="js-task-list task__list"></ul>
+        <div class="task__footer">
+          <span class="js-task-count task__count">0 tasks</span>
+          <button class="js-task-clear btn btn--ghost">Clear done</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: IMAGE GALLERY -->
+    <section id="gallery" class="section">
+      <div class="section__label">04 / UI State & Filters</div>
+      <h2 class="section__title">Gallery Filter</h2>
+      <p class="section__desc">Filter cards by category. classList + data attributes power the whole thing.</p>
+      <div class="gallery-widget">
+        <div class="gallery__filters js-gallery-filters">
+          <button class="js-filter-btn filter-btn is-active" data-filter="all">All</button>
+          <button class="js-filter-btn filter-btn" data-filter="js">JavaScript</button>
+          <button class="js-filter-btn filter-btn" data-filter="css">CSS</button>
+          <button class="js-filter-btn filter-btn" data-filter="dom">DOM</button>
+        </div>
+        <div class="gallery__grid js-gallery-grid">
+          <div class="gallery__card" data-cat="js"><span class="card__icon">⚡</span><h3>Event Listeners</h3><p>addEventListener wires input to output.</p></div>
+          <div class="gallery__card" data-cat="dom"><span class="card__icon">🌲</span><h3>DOM Tree</h3><p>HTML parsed into a live, queryable object tree.</p></div>
+          <div class="gallery__card" data-cat="css"><span class="card__icon">🎨</span><h3>classList API</h3><p>toggle, add, remove — the visual state layer.</p></div>
+          <div class="gallery__card" data-cat="js"><span class="card__icon">🔄</span><h3>State Variables</h3><p>let / const hold the truth the UI reflects.</p></div>
+          <div class="gallery__card" data-cat="dom"><span class="card__icon">✏️</span><h3>textContent</h3><p>Safe DOM mutation without XSS risk.</p></div>
+          <div class="gallery__card" data-cat="css"><span class="card__icon">🌑</span><h3>Dark Mode</h3><p>data-theme attribute + CSS custom properties.</p></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Built for <strong>DecodeLabs</strong> Project 3 · Frontend Development 2026</p>
+    <p class="footer__sub">Mbamara Joshua · <a href="https://github.com/techjay01" target="_blank">github.com/techjay01</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

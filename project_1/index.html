@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jay — Frontend Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HEADER / NAV -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Jay — home">Jay<span class="logo-dot">Tech</span></a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact" class="btn-nav">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="hero-eyebrow">Frontend Developer · Lagos, Nigeria</p>
+          <h1 id="hero-heading">
+            Crafting interfaces<br />
+            <em>the world sees.</em>
+          </h1>
+          <p class="hero-sub">
+            I'm <strong>Mbamara Joshua</strong>, a CS undergrad at FUTO and frontend intern at HNG Tech &amp; DigitUp Solutions, turning designs into clean, semantic, accessible code.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View My Work</a>
+            <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-card">
+            <span class="card-tag">React</span>
+            <span class="card-tag">TypeScript</span>
+            <span class="card-tag">CSS</span>
+            <div class="card-code">
+              <span class="code-line"><span class="kw">const</span> dev = {</span>
+              <span class="code-line">  name: <span class="str">"Jay Tech"</span>,</span>
+              <span class="code-line">  focus: <span class="str">"Frontend"</span>,</span>
+              <span class="code-line">  status: <span class="str">"Building..."</span></span>
+              <span class="code-line">};</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>HTML5</span><span>·</span><span>CSS3</span><span>·</span><span>JavaScript</span><span>·</span><span>React</span><span>·</span><span>TypeScript</span><span>·</span><span>Git</span><span>·</span><span>Responsive Design</span><span>·</span><span>API Integration</span><span>·</span>
+          <span>HTML5</span><span>·</span><span>CSS3</span><span>·</span><span>JavaScript</span><span>·</span><span>React</span><span>·</span><span>TypeScript</span><span>·</span><span>Git</span><span>·</span><span>Responsive Design</span><span>·</span><span>API Integration</span><span>·</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about" aria-labelledby="about-heading">
+      <div class="container about-grid">
+        <div class="about-image-wrap">
+          <div class="about-image" role="img" aria-label="Abstract portrait illustration representing Jay"></div>
+          <div class="about-badge">
+            <strong>Top 70</strong>
+            <span>of 2000+ interns<br/>HNG Tech</span>
+          </div>
+        </div>
+        <div class="about-content">
+          <h2 id="about-heading">Who I Am</h2>
+          <p>
+            I'm a frontend developer and Computer Science undergraduate at the Federal University of Technology Owerri (expected graduation 2027), currently interning simultaneously at <strong>HNG Tech</strong> and <strong>DigitUp Solutions</strong>.
+          </p>
+          <p>
+            Before that, I spent a year as a Computer Instructor (2022–2023), which gave me a rare perspective: I understand how people learn technology, and that shapes how I build for them.
+          </p>
+          <ul class="about-stats">
+            <li>
+              <strong>2</strong>
+              <span>Active internships</span>
+            </li>
+            <li>
+              <strong>2027</strong>
+              <span>Expected graduation</span>
+            </li>
+            <li>
+              <strong>FUTO</strong>
+              <span>CS undergraduate</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="skills" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="skills-heading">Skills &amp; Tools</h2>
+          <p>The technologies I work with day to day.</p>
+        </header>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <div class="skill-icon" aria-hidden="true">⟨/⟩</div>
+            <h3>Languages</h3>
+            <ul>
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript (ES6+)</li>
+              <li>TypeScript</li>
+            </ul>
+          </article>
+          <article class="skill-card skill-card--accent">
+            <div class="skill-icon" aria-hidden="true">◈</div>
+            <h3>Frameworks</h3>
+            <ul>
+              <li>React</li>
+              <li>Next js</li>
+              <li>Vue js</li>
+              <li>Svelte js</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <div class="skill-icon" aria-hidden="true">⚙</div>
+            <h3>Tools</h3>
+            <ul>
+              <li>Git &amp; GitHub</li>
+              <li>Adobe Photoshop</li>
+              <li>Vercel</li>
+              <li>VS Code</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="projects" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <header class="section-header">
+          <h2 id="projects-heading">Featured Projects</h2>
+          <p>A selection of work I'm proud of.</p>
+        </header>
+        <div class="projects-grid">
+
+          <article class="project-card project-card--featured">
+            <div class="project-image project-image--portfolio" role="img" aria-label="Portfolio website preview"></div>
+            <div class="project-info">
+              <span class="project-tag">Svelte · CSS</span>
+              <h3>Personal Portfolio</h3>
+              <p>My developer portfolio built with Svelte showcasing projects, skills, and experience with smooth transitions and a clean layout.</p>
+              <a href="https://jaytech-portfolio-svelte.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">View Live ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-image project-image--hng" role="img" aria-label="HNG internship project preview"></div>
+            <div class="project-info">
+              <span class="project-tag">React · API</span>
+              <h3>HNG Internship Tasks</h3>
+              <p>Frontend challenges completed during HNG Tech internship highlighting API integration, dynamic UIs, and responsive layouts.</p>
+              <a href="https://github.com/techjay01" target="_blank" rel="noopener noreferrer" class="project-link">View GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-image project-image--digitup" role="img" aria-label="DigitUp Solutions project preview"></div>
+            <div class="project-info">
+              <span class="project-tag">TypeScript · React</span>
+              <h3>DigitUp Solutions Work</h3>
+              <p>Client-facing interfaces built during my internship at DigitUp Solutions, focusing on clean component architecture.</p>
+              <a href="https://github.com/techjay01" target="_blank" rel="noopener noreferrer" class="project-link">View GitHub ↗</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER / CONTACT -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-inner">
+      <div class="footer-cta">
+        <h2>Let's build something.</h2>
+        <p>Open to frontend roles, collaborations, and freelance work.</p>
+      </div>
+      <address class="footer-contact">
+        <a href="mailto:mbamarajoshua@gmail.com">mbamarajoshua@gmail.com</a>
+        <a href="tel:+2349131428164">+(234) 913 142 8164</a>
+        <nav aria-label="Social links">
+          <a href="https://github.com/techjay01" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/jaytech01/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://jaytech-portfolio-svelte.vercel.app/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+        </nav>
+      </address>
+      <p class="footer-copy">© 2026 Mbamara Joshua. Built with HTML &amp; CSS.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

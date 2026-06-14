@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaBlog — Responsive Web Layout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES (Design Tokens)
+    ============================================================ */
+    :root {
+      --clr-bg:        #0d0f14;
+      --clr-surface:   #141820;
+      --clr-card:      #1a1f2b;
+      --clr-border:    #252c3c;
+      --clr-accent:    #e8c547;
+      --clr-accent2:   #6ee2c0;
+      --clr-text:      #e8e6e0;
+      --clr-muted:     #8a8fa8;
+      --clr-nav-bg:    rgba(13,15,20,0.92);
+
+      --ff-display: 'Playfair Display', Georgia, serif;
+      --ff-body:    'DM Sans', sans-serif;
+
+      --fs-xs:   clamp(0.75rem,  1.5vw, 0.875rem);
+      --fs-sm:   clamp(0.875rem, 1.8vw, 1rem);
+      --fs-base: clamp(1rem,     2vw,   1.125rem);
+      --fs-md:   clamp(1.125rem, 2.5vw, 1.375rem);
+      --fs-lg:   clamp(1.375rem, 3vw,   1.875rem);
+      --fs-xl:   clamp(1.75rem,  4vw,   2.5rem);
+      --fs-2xl:  clamp(2.25rem,  5.5vw, 3.75rem);
+      --fs-hero: clamp(2.75rem,  7vw,   5rem);
+
+      --space-xs:  0.5rem;
+      --space-sm:  1rem;
+      --space-md:  1.5rem;
+      --space-lg:  2.5rem;
+      --space-xl:  4rem;
+      --space-2xl: 6rem;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+
+      --shadow-card: 0 4px 24px rgba(0,0,0,0.35);
+      --shadow-glow: 0 0 40px rgba(232,197,71,0.15);
+
+      --nav-h: 64px;
+      --transition: 0.28s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ============================================================
+       RESET & BASE (Mobile-First)
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--clr-bg);
+      color: var(--clr-text);
+      font-family: var(--ff-body);
+      font-size: var(--fs-base);
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul { list-style: none; }
+
+    /* ============================================================
+       UTILITY CLASSES
+    ============================================================ */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin-inline: auto;
+      padding-inline: var(--space-md);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: var(--fs-xs);
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25em 0.75em;
+      border-radius: 99px;
+      background: rgba(232,197,71,0.12);
+      color: var(--clr-accent);
+      border: 1px solid rgba(232,197,71,0.25);
+    }
+
+    .tag.teal {
+      background: rgba(110,226,192,0.1);
+      color: var(--clr-accent2);
+      border-color: rgba(110,226,192,0.2);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       NOISE TEXTURE OVERLAY
+    ============================================================ */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: var(--clr-nav-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--clr-border);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .nav-logo {
+      font-family: var(--ff-display);
+      font-size: var(--fs-md);
+      font-weight: 900;
+      color: var(--clr-text);
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .nav-logo span {
+      color: var(--clr-accent);
+    }
+
+    /* Desktop nav links — hidden on mobile */
+    .nav-links {
+      display: none;
+    }
+
+    /* CTA button in nav */
+    .nav-cta {
+      display: none;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.5rem 1.25rem;
+      background: var(--clr-accent);
+      color: #0d0f14;
+      font-weight: 500;
+      font-size: var(--fs-sm);
+      border-radius: 99px;
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      background: #f5d55e;
+      transform: translateY(-1px);
+    }
+
+    /* Hamburger button */
+    .nav-toggle {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      padding: 10px;
+      flex-shrink: 0;
+      /* Popover trigger */
+    }
+
+    .nav-toggle span {
+      display: block;
+      height: 2px;
+      background: var(--clr-text);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+      transform-origin: center;
+    }
+
+    /* ============================================================
+       MOBILE MENU (HTML Popover API — No JS Required for toggle)
+    ============================================================ */
+    .mobile-menu {
+      position: fixed;
+      inset: 0 0 0 auto;
+      width: min(320px, 85vw);
+      height: 100vh;
+      background: var(--clr-surface);
+      border-left: 1px solid var(--clr-border);
+      padding: var(--space-xl) var(--space-lg);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      transform: translateX(100%);
+      transition: transform var(--transition);
+
+      /* Popover reset */
+      border: none;
+      margin: 0;
+      max-width: none;
+      max-height: none;
+      overflow: auto;
+    }
+
+    .mobile-menu:popover-open {
+      transform: translateX(0);
+    }
+
+    .mobile-menu::backdrop {
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Fallback: JS-driven open class */
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    .mobile-menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .menu-close {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-sm);
+      color: var(--clr-text);
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .mobile-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .mobile-nav-links a {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.75rem var(--space-sm);
+      font-size: var(--fs-md);
+      font-weight: 400;
+      color: var(--clr-muted);
+      border-radius: var(--radius-sm);
+      transition: color var(--transition), background var(--transition);
+      min-height: 44px;
+    }
+
+    .mobile-nav-links a:hover,
+    .mobile-nav-links a.active {
+      color: var(--clr-text);
+      background: var(--clr-card);
+    }
+
+    .mobile-nav-links a.active {
+      color: var(--clr-accent);
+    }
+
+    .mobile-menu-footer {
+      margin-top: auto;
+    }
+
+    .mobile-menu-footer .nav-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    .hero {
+      padding-block: var(--space-xl) var(--space-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Background decorative blobs */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -15%;
+      width: clamp(300px, 60vw, 600px);
+      height: clamp(300px, 60vw, 600px);
+      background: radial-gradient(circle, rgba(232,197,71,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .hero-eyebrow::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--clr-border);
+      min-width: 40px;
+    }
+
+    .hero-title {
+      font-family: var(--ff-display);
+      font-size: var(--fs-hero);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: var(--space-md);
+      max-width: 14ch;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--clr-accent);
+    }
+
+    .hero-desc {
+      color: var(--clr-muted);
+      font-size: var(--fs-md);
+      max-width: 52ch;
+      margin-bottom: var(--space-lg);
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.75rem 1.75rem;
+      background: var(--clr-accent);
+      color: #0d0f14;
+      font-weight: 500;
+      font-size: var(--fs-sm);
+      border-radius: 99px;
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+
+    .btn-primary:hover {
+      background: #f5d55e;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(232,197,71,0.3);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.75rem 1.75rem;
+      background: transparent;
+      color: var(--clr-text);
+      font-weight: 400;
+      font-size: var(--fs-sm);
+      border-radius: 99px;
+      border: 1px solid var(--clr-border);
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--clr-muted);
+      background: var(--clr-card);
+    }
+
+    /* Hero featured image */
+    .hero-media {
+      margin-top: var(--space-lg);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--clr-border);
+      aspect-ratio: 16/9;
+      position: relative;
+      background: var(--clr-card);
+    }
+
+    .hero-media-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1a1f2b 0%, #141820 50%, #0f131a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--clr-muted);
+      font-size: var(--fs-sm);
+    }
+
+    .hero-media-placeholder svg {
+      width: 48px;
+      height: 48px;
+      opacity: 0.3;
+    }
+
+    .hero-media-badge {
+      position: absolute;
+      bottom: var(--space-md);
+      left: var(--space-md);
+      background: rgba(13,15,20,0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .hero-media-badge .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent2));
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: var(--fs-xs);
+      color: #0d0f14;
+    }
+
+    .hero-media-badge .meta {
+      font-size: var(--fs-xs);
+      color: var(--clr-muted);
+      line-height: 1.4;
+    }
+
+    .hero-media-badge .meta strong {
+      display: block;
+      color: var(--clr-text);
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       STATS BAR
+    ============================================================ */
+    .stats-bar {
+      padding-block: var(--space-lg);
+      border-block: 1px solid var(--clr-border);
+      margin-bottom: var(--space-xl);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-md);
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: var(--ff-display);
+      font-size: var(--fs-xl);
+      font-weight: 700;
+      color: var(--clr-accent);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+      font-size: var(--fs-xs);
+      color: var(--clr-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ============================================================
+       MAIN CONTENT AREA — CSS Grid layout
+    ============================================================ */
+    .content-area {
+      padding-bottom: var(--space-2xl);
+    }
+
+    /* Single column on mobile, sidebar appears at tablet+ */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+
+    /* ============================================================
+       SECTION HEADERS
+    ============================================================ */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-lg);
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .section-title {
+      font-family: var(--ff-display);
+      font-size: var(--fs-lg);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-link {
+      font-size: var(--fs-sm);
+      color: var(--clr-accent);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: gap var(--transition);
+      min-height: 44px;
+      align-self: center;
+    }
+
+    .section-link:hover {
+      gap: 0.65rem;
+    }
+
+    /* ============================================================
+       ARTICLE CARDS — CSS Grid for card layout
+    ============================================================ */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+
+    .card {
+      background: var(--clr-card);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+    }
+
+    .card:hover {
+      border-color: rgba(232,197,71,0.3);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-image {
+      aspect-ratio: 16/9;
+      background: var(--clr-surface);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-img-placeholder.c1 { background: linear-gradient(135deg, #1e2535, #2a3450); }
+    .card-img-placeholder.c2 { background: linear-gradient(135deg, #1e2a1e, #1a3530); }
+    .card-img-placeholder.c3 { background: linear-gradient(135deg, #2a1e35, #351e2a); }
+    .card-img-placeholder.c4 { background: linear-gradient(135deg, #2a2010, #3a2a10); }
+    .card-img-placeholder.c5 { background: linear-gradient(135deg, #10202a, #10303a); }
+    .card-img-placeholder.c6 { background: linear-gradient(135deg, #1e1020, #2a1530); }
+
+    .card-img-placeholder svg {
+      width: 36px;
+      height: 36px;
+      opacity: 0.25;
+    }
+
+    .card-body {
+      padding: var(--space-md);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-sm);
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .card-date {
+      font-size: var(--fs-xs);
+      color: var(--clr-muted);
+    }
+
+    .card-title {
+      font-family: var(--ff-display);
+      font-size: var(--fs-md);
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      margin-bottom: var(--space-xs);
+      color: var(--clr-text);
+      transition: color var(--transition);
+    }
+
+    .card:hover .card-title {
+      color: var(--clr-accent);
+    }
+
+    .card-excerpt {
+      font-size: var(--fs-sm);
+      color: var(--clr-muted);
+      line-height: 1.6;
+      margin-bottom: var(--space-md);
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-author {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: var(--fs-xs);
+      color: var(--clr-muted);
+    }
+
+    .author-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.65rem;
+      color: #0d0f14;
+      flex-shrink: 0;
+    }
+
+    .avatar-a { background: linear-gradient(135deg, var(--clr-accent), #f5d55e); }
+    .avatar-b { background: linear-gradient(135deg, var(--clr-accent2), #5ac7a8); }
+    .avatar-c { background: linear-gradient(135deg, #e87070, #c45050); }
+    .avatar-d { background: linear-gradient(135deg, #a070e8, #7850c4); }
+
+    .read-time {
+      font-size: var(--fs-xs);
+      color: var(--clr-muted);
+    }
+
+    /* Featured card — full width, horizontal on larger mobile */
+    .card.featured {
+      grid-column: 1 / -1;
+    }
+
+    /* ============================================================
+       SIDEBAR
+    ============================================================ */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .sidebar-widget {
+      background: var(--clr-card);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-md);
+    }
+
+    .widget-title {
+      font-family: var(--ff-display);
+      font-size: var(--fs-base);
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--clr-border);
+    }
+
+    /* Trending list */
+    .trending-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .trending-item {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-start;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: opacity var(--transition);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .trending-item:last-child { border-bottom: none; }
+    .trending-item:hover { opacity: 0.75; }
+
+    .trending-num {
+      font-family: var(--ff-display);
+      font-size: var(--fs-lg);
+      font-weight: 900;
+      color: var(--clr-border);
+      line-height: 1;
+      min-width: 1.5ch;
+      flex-shrink: 0;
+    }
+
+    .trending-content {
+      flex: 1;
+    }
+
+    .trending-title {
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      line-height: 1.4;
+      margin-bottom: 0.2rem;
+      color: var(--clr-text);
+    }
+
+    .trending-meta {
+      font-size: var(--fs-xs);
+      color: var(--clr-muted);
+    }
+
+    /* Tags widget */
+    .tags-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.35rem 0.9rem;
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: 99px;
+      font-size: var(--fs-xs);
+      color: var(--clr-muted);
+      cursor: pointer;
+      transition: border-color var(--transition), color var(--transition), background var(--transition);
+    }
+
+    .tag-pill:hover {
+      border-color: var(--clr-accent);
+      color: var(--clr-accent);
+      background: rgba(232,197,71,0.07);
+    }
+
+    /* Newsletter widget */
+    .newsletter-widget {
+      background: linear-gradient(135deg, rgba(232,197,71,0.08), rgba(110,226,192,0.06));
+      border-color: rgba(232,197,71,0.2);
+    }
+
+    .newsletter-desc {
+      font-size: var(--fs-sm);
+      color: var(--clr-muted);
+      margin-bottom: var(--space-sm);
+    }
+
+    .newsletter-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .newsletter-input {
+      background: var(--clr-bg);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      color: var(--clr-text);
+      font-family: var(--ff-body);
+      font-size: var(--fs-sm);
+      min-height: 44px;
+      outline: none;
+      transition: border-color var(--transition);
+      width: 100%;
+    }
+
+    .newsletter-input:focus {
+      border-color: var(--clr-accent);
+    }
+
+    .newsletter-input::placeholder {
+      color: var(--clr-muted);
+    }
+
+    /* ============================================================
+       TOPICS / CATEGORIES ROW
+    ============================================================ */
+    .topics-section {
+      padding-bottom: var(--space-xl);
+    }
+
+    .topics-scroll {
+      display: flex;
+      gap: var(--space-sm);
+      overflow-x: auto;
+      padding-bottom: var(--space-sm);
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .topics-scroll::-webkit-scrollbar { display: none; }
+
+    .topic-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+      width: clamp(80px, 18vw, 110px);
+      padding: var(--space-sm);
+      background: var(--clr-card);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+      min-height: 80px;
+    }
+
+    .topic-chip:hover,
+    .topic-chip.active {
+      border-color: var(--clr-accent);
+      background: rgba(232,197,71,0.06);
+    }
+
+    .topic-icon {
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .topic-name {
+      font-size: var(--fs-xs);
+      color: var(--clr-muted);
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .site-footer {
+      background: var(--clr-surface);
+      border-top: 1px solid var(--clr-border);
+      padding-block: var(--space-xl);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+
+    .footer-brand p {
+      color: var(--clr-muted);
+      font-size: var(--fs-sm);
+      margin-top: var(--space-sm);
+      max-width: 40ch;
+    }
+
+    .footer-col-title {
+      font-weight: 500;
+      font-size: var(--fs-sm);
+      margin-bottom: var(--space-md);
+      color: var(--clr-text);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .footer-links a {
+      font-size: var(--fs-sm);
+      color: var(--clr-muted);
+      padding-block: 0.35rem;
+      transition: color var(--transition);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-links a:hover { color: var(--clr-accent); }
+
+    .footer-bottom {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--clr-border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--fs-xs);
+      color: var(--clr-muted);
+    }
+
+    .social-links {
+      display: flex;
+      gap: var(--space-sm);
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-sm);
+      color: var(--clr-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: border-color var(--transition), color var(--transition);
+    }
+
+    .social-link:hover {
+      border-color: var(--clr-accent);
+      color: var(--clr-accent);
+    }
+
+    /* ============================================================
+       SCROLL TO TOP
+    ============================================================ */
+    .scroll-top {
+      position: fixed;
+      bottom: var(--space-lg);
+      right: var(--space-md);
+      width: 44px;
+      height: 44px;
+      background: var(--clr-accent);
+      color: #0d0f14;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      box-shadow: 0 4px 20px rgba(232,197,71,0.3);
+      transition: transform var(--transition), opacity var(--transition);
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .scroll-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .scroll-top:hover {
+      transform: translateY(-3px);
+    }
+
+    /* ============================================================
+       ANIMATIONS
+    ============================================================ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow  { animation: fadeUp 0.6s ease both; }
+    .hero-title    { animation: fadeUp 0.6s 0.1s ease both; }
+    .hero-desc     { animation: fadeUp 0.6s 0.2s ease both; }
+    .hero-actions  { animation: fadeUp 0.6s 0.3s ease both; }
+    .hero-media    { animation: fadeUp 0.7s 0.4s ease both; }
+
+    /* ============================================================
+       ===  RESPONSIVE BREAKPOINTS  ===
+
+       Breakpoints follow mobile-first strategy:
+       - Base (0px+):   Mobile core styles above
+       - sm  (480px+):  Small tweaks
+       - md  (768px+):  Tablet – show desktop nav, 2-col cards
+       - lg  (1024px+): Desktop – sidebar appears, full nav
+       - xl  (1200px+): Wide – max-width container, expanded hero
+    ============================================================ */
+
+    /* ---- sm: 480px ---- */
+    @media (min-width: 480px) {
+      .articles-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .card.featured {
+        grid-column: 1 / -1;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .newsletter-input-group {
+        flex-direction: row;
+      }
+
+      .newsletter-input {
+        flex: 1;
+      }
+    }
+
+    /* ---- md: 768px ---- */
+    @media (min-width: 768px) {
+
+      /* Show desktop nav links, hide hamburger */
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        flex: 1;
+        justify-content: center;
+      }
+
+      .nav-links a {
+        padding: 0.5rem 0.9rem;
+        font-size: var(--fs-sm);
+        color: var(--clr-muted);
+        border-radius: var(--radius-sm);
+        transition: color var(--transition), background var(--transition);
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        white-space: nowrap;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--clr-text);
+        background: var(--clr-card);
+      }
+
+      .nav-links a.active {
+        color: var(--clr-accent);
+      }
+
+      .nav-cta {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .nav-toggle { display: none; }
+
+      /* Hero layout — 2 col on tablet */
+      .hero-inner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-xl);
+        align-items: center;
+      }
+
+      .hero-media {
+        margin-top: 0;
+        aspect-ratio: 4/3;
+      }
+
+      /* Card grid — 3 columns */
+      .articles-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      /* Footer — 2 col */
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* ---- lg: 1024px ---- */
+    @media (min-width: 1024px) {
+
+      /* Sidebar layout — main content + sidebar */
+      .content-grid {
+        grid-template-columns: 1fr 320px;
+        align-items: start;
+      }
+
+      /* Hero — text larger, more padding */
+      .hero {
+        padding-block: var(--space-2xl) var(--space-xl);
+      }
+
+      /* Footer — 4 col */
+      .footer-grid {
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+      }
+    }
+
+    /* ---- xl: 1200px ---- */
+    @media (min-width: 1200px) {
+
+      .articles-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .card.featured {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        grid-column: 1 / -1;
+      }
+
+      .card.featured .card-image {
+        aspect-ratio: unset;
+        height: auto;
+        min-height: 280px;
+      }
+    }
+
+    /* ============================================================
+       REDUCED MOTION
+    ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav class="site-nav" role="navigation" aria-label="Primary navigation">
+    <div class="container nav-inner">
+
+      <a href="#" class="nav-logo" aria-label="NovaBlog Home">
+        Nova<span>Blog</span>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="nav-links" role="list">
+        <li><a href="#" class="active" aria-current="page">Home</a></li>
+        <li><a href="#topics">Topics</a></li>
+        <li><a href="#articles">Articles</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#newsletter">Newsletter</a></li>
+      </ul>
+
+      <!-- Desktop CTA -->
+      <a href="#newsletter" class="nav-cta" role="button" aria-label="Subscribe to newsletter">
+        Subscribe
+      </a>
+
+      <!-- Mobile hamburger — uses Popover API with JS fallback -->
+      <button
+        class="nav-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        popovertarget="mobile-menu"
+        id="hamburger-btn"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       MOBILE MENU (Popover API)
+  ============================================================ -->
+  <div
+    id="mobile-menu"
+    class="mobile-menu"
+    popover
+    role="dialog"
+    aria-label="Mobile navigation menu"
+    aria-modal="true"
+  >
+    <div class="mobile-menu-header">
+      <span class="nav-logo">Nova<span>Blog</span></span>
+      <button
+        class="menu-close"
+        aria-label="Close navigation menu"
+        popovertarget="mobile-menu"
+        popovertargetaction="hide"
+        id="menu-close-btn"
+      >✕</button>
+    </div>
+
+    <nav>
+      <ul class="mobile-nav-links" role="list">
+        <li><a href="#" class="active" aria-current="page">🏠 Home</a></li>
+        <li><a href="#topics">🗂 Topics</a></li>
+        <li><a href="#articles">📰 Articles</a></li>
+        <li><a href="#about">ℹ️ About</a></li>
+        <li><a href="#newsletter">✉️ Newsletter</a></li>
+      </ul>
+    </nav>
+
+    <div class="mobile-menu-footer">
+      <a href="#newsletter" class="nav-cta btn-primary" style="width:100%;justify-content:center;border-radius:var(--radius-sm);">
+        Subscribe for free →
+      </a>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <main id="main-content">
+    <section class="hero" aria-label="Hero">
+      <div class="container">
+        <div class="hero-inner">
+
+          <!-- Text content -->
+          <div class="hero-text">
+            <div class="hero-eyebrow">
+              <span class="tag">⚡ New Issue</span>
+              <span style="font-size:var(--fs-xs);color:var(--clr-muted);">May 25, 2026</span>
+            </div>
+
+            <h1 class="hero-title">
+              Design for <em>every</em> screen that exists
+            </h1>
+
+            <p class="hero-desc">
+              Deep dives into frontend architecture, responsive systems, and the art of building interfaces that feel native on any device.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#articles" class="btn-primary">
+                Start reading →
+              </a>
+              <a href="#topics" class="btn-ghost">
+                Browse topics
+              </a>
+            </div>
+          </div>
+
+          <!-- Media -->
+          <div class="hero-media" aria-hidden="true">
+            <div class="hero-media-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="14" rx="2"/>
+                <path d="M8 21h8M12 17v4"/>
+              </svg>
+              <span>Featured article image</span>
+            </div>
+            <div class="hero-media-badge">
+              <div class="avatar avatar-a">JM</div>
+              <div class="meta">
+                <strong>Joshua Mbamara</strong>
+                Frontend Developer · 8 min read
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         STATS BAR
+    ============================================================ -->
+    <section class="stats-bar" aria-label="Site statistics">
+      <div class="container">
+        <div class="stats-grid" role="list">
+          <div class="stat-item" role="listitem">
+            <span class="stat-number">48K</span>
+            <span class="stat-label">Readers</span>
+          </div>
+          <div class="stat-item" role="listitem">
+            <span class="stat-number">312</span>
+            <span class="stat-label">Articles</span>
+          </div>
+          <div class="stat-item" role="listitem">
+            <span class="stat-number">24</span>
+            <span class="stat-label">Authors</span>
+          </div>
+          <div class="stat-item" role="listitem">
+            <span class="stat-number">99%</span>
+            <span class="stat-label">Responsive</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TOPICS / CATEGORIES
+    ============================================================ -->
+    <section class="topics-section" id="topics" aria-label="Browse topics">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Browse Topics</h2>
+          <a href="#" class="section-link" aria-label="View all topics">All topics →</a>
+        </div>
+
+        <div class="topics-scroll" role="list" aria-label="Topic categories">
+          <button class="topic-chip active" role="listitem" aria-pressed="true">
+            <span class="topic-icon">🎨</span>
+            <span class="topic-name">CSS</span>
+          </button>
+          <button class="topic-chip" role="listitem" aria-pressed="false">
+            <span class="topic-icon">⚛️</span>
+            <span class="topic-name">React</span>
+          </button>
+          <button class="topic-chip" role="listitem" aria-pressed="false">
+            <span class="topic-icon">📐</span>
+            <span class="topic-name">Layout</span>
+          </button>
+          <button class="topic-chip" role="listitem" aria-pressed="false">
+            <span class="topic-icon">📱</span>
+            <span class="topic-name">Mobile</span>
+          </button>
+          <button class="topic-chip" role="listitem" aria-pressed="false">
+            <span class="topic-icon">♿</span>
+            <span class="topic-name">A11y</span>
+          </button>
+          <button class="topic-chip" role="listitem" aria-pressed="false">
+            <span class="topic-icon">⚡</span>
+            <span class="topic-name">Perf</span>
+          </button>
+          <button class="topic-chip" role="listitem" aria-pressed="false">
+            <span class="topic-icon">🔧</span>
+            <span class="topic-name">Tools</span>
+          </button>
+          <button class="topic-chip" role="listitem" aria-pressed="false">
+            <span class="topic-icon">🌐</span>
+            <span class="topic-name">Web APIs</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MAIN CONTENT + SIDEBAR
+    ============================================================ -->
+    <section class="content-area" id="articles" aria-label="Articles and sidebar">
+      <div class="container">
+        <div class="content-grid">
+
+          <!-- ===== Articles Column ===== -->
+          <div class="articles-col">
+            <div class="section-header">
+              <h2 class="section-title">Latest Articles</h2>
+              <a href="#" class="section-link" aria-label="View all articles">View all →</a>
+            </div>
+
+            <div class="articles-grid" role="list">
+
+              <!-- Featured card -->
+              <article class="card featured" role="listitem" tabindex="0" aria-label="Featured article">
+                <div class="card-image">
+                  <div class="card-img-placeholder c1" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                      <rect x="3" y="3" width="18" height="14" rx="1.5"/>
+                      <path d="M8 17l4-4 4 4"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-meta">
+                    <span class="tag">CSS Grid</span>
+                    <span class="card-date">May 24, 2026</span>
+                  </div>
+                  <h3 class="card-title">The Complete Guide to CSS Subgrid: Nested Layouts Finally Make Sense</h3>
+                  <p class="card-excerpt">CSS Subgrid solves one of the most longstanding layout problems in CSS — aligning nested elements to a parent grid. Here's how to use it effectively and when it changes everything about your approach to component architecture.</p>
+                  <div class="card-footer">
+                    <div class="card-author">
+                      <div class="author-avatar avatar-a">JM</div>
+                      <span>Joshua Mbamara</span>
+                    </div>
+                    <span class="read-time">12 min read</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 2 -->
+              <article class="card" role="listitem" tabindex="0">
+                <div class="card-image">
+                  <div class="card-img-placeholder c2" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                      <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z"/>
+                      <path d="M12 8v4l3 3"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-meta">
+                    <span class="tag teal">Mobile-First</span>
+                    <span class="card-date">May 22</span>
+                  </div>
+                  <h3 class="card-title">Why Mobile-First Is Still the Right Strategy in 2026</h3>
+                  <p class="card-excerpt">With 62.7% of web traffic coming from mobile devices, building from the smallest screen up isn't just best practice — it's survival.</p>
+                  <div class="card-footer">
+                    <div class="card-author">
+                      <div class="author-avatar avatar-b">SR</div>
+                      <span>Sara Reeves</span>
+                    </div>
+                    <span class="read-time">7 min read</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 3 -->
+              <article class="card" role="listitem" tabindex="0">
+                <div class="card-image">
+                  <div class="card-img-placeholder c3" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                      <path d="M4 6h16M4 12h16M4 18h7"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-meta">
+                    <span class="tag">Flexbox</span>
+                    <span class="card-date">May 20</span>
+                  </div>
+                  <h3 class="card-title">Flexbox Mastery: Patterns You Should Know Cold</h3>
+                  <p class="card-excerpt">From holy grail layouts to equal-height cards, these are the flexbox patterns every frontend developer needs in their muscle memory.</p>
+                  <div class="card-footer">
+                    <div class="card-author">
+                      <div class="author-avatar avatar-c">AK</div>
+                      <span>Alex Kim</span>
+                    </div>
+                    <span class="read-time">9 min read</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 4 -->
+              <article class="card" role="listitem" tabindex="0">
+                <div class="card-image">
+                  <div class="card-img-placeholder c4" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-meta">
+                    <span class="tag teal">Typography</span>
+                    <span class="card-date">May 18</span>
+                  </div>
+                  <h3 class="card-title">Fluid Type Scales with clamp(): The Modern Approach</h3>
+                  <p class="card-excerpt">Stop writing media queries just to resize text. The CSS clamp() function gives you smooth, continuous scaling from any minimum to maximum size.</p>
+                  <div class="card-footer">
+                    <div class="card-author">
+                      <div class="author-avatar avatar-d">PN</div>
+                      <span>Priya Nair</span>
+                    </div>
+                    <span class="read-time">6 min read</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 5 -->
+              <article class="card" role="listitem" tabindex="0">
+                <div class="card-image">
+                  <div class="card-img-placeholder c5" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                      <circle cx="12" cy="12" r="10"/>
+                      <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-meta">
+                    <span class="tag">Web APIs</span>
+                    <span class="card-date">May 16</span>
+                  </div>
+                  <h3 class="card-title">The HTML Popover API: Native Overlays Without JavaScript</h3>
+                  <p class="card-excerpt">The Popover API is now broadly supported. Here's how to build accessible menus, tooltips, and drawers with pure HTML and CSS.</p>
+                  <div class="card-footer">
+                    <div class="card-author">
+                      <div class="author-avatar avatar-a">JM</div>
+                      <span>Joshua Mbamara</span>
+                    </div>
+                    <span class="read-time">8 min read</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Card 6 -->
+              <article class="card" role="listitem" tabindex="0">
+                <div class="card-image">
+                  <div class="card-img-placeholder c6" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                      <path d="M9 11l3 3L22 4"/>
+                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="card-meta">
+                    <span class="tag teal">A11y</span>
+                    <span class="card-date">May 14</span>
+                  </div>
+                  <h3 class="card-title">Accessible Touch Targets: Why 44px Isn't Optional</h3>
+                  <p class="card-excerpt">WCAG 2.5.5 requires touch targets of at least 44×44 CSS pixels. Here's how to audit your components and fix common violations without breaking your design.</p>
+                  <div class="card-footer">
+                    <div class="card-author">
+                      <div class="author-avatar avatar-b">SR</div>
+                      <span>Sara Reeves</span>
+                    </div>
+                    <span class="read-time">5 min read</span>
+                  </div>
+                </div>
+              </article>
+
+            </div><!-- /.articles-grid -->
+          </div><!-- /.articles-col -->
+
+          <!-- ===== Sidebar ===== -->
+          <aside class="sidebar" id="about" aria-label="Sidebar">
+
+            <!-- Trending -->
+            <div class="sidebar-widget">
+              <h3 class="widget-title">Trending Now</h3>
+              <ol class="trending-list" aria-label="Trending articles">
+                <li>
+                  <a href="#" class="trending-item" aria-label="Trending 1">
+                    <span class="trending-num" aria-hidden="true">01</span>
+                    <div class="trending-content">
+                      <p class="trending-title">Container Queries vs Media Queries</p>
+                      <span class="trending-meta">3.2K reads · CSS</span>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="trending-item" aria-label="Trending 2">
+                    <span class="trending-num" aria-hidden="true">02</span>
+                    <div class="trending-content">
+                      <p class="trending-title">CSS Nesting Is Now Native</p>
+                      <span class="trending-meta">2.8K reads · CSS</span>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="trending-item" aria-label="Trending 3">
+                    <span class="trending-num" aria-hidden="true">03</span>
+                    <div class="trending-content">
+                      <p class="trending-title">React 19 Concurrent Features Deep Dive</p>
+                      <span class="trending-meta">2.1K reads · React</span>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="trending-item" aria-label="Trending 4">
+                    <span class="trending-num" aria-hidden="true">04</span>
+                    <div class="trending-content">
+                      <p class="trending-title">View Transitions API: The Future of Page Animations</p>
+                      <span class="trending-meta">1.9K reads · Web APIs</span>
+                    </div>
+                  </a>
+                </li>
+              </ol>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="sidebar-widget newsletter-widget" id="newsletter">
+              <h3 class="widget-title">📬 Weekly Dispatch</h3>
+              <p class="newsletter-desc">Get the best frontend articles, tools, and tips straight to your inbox every Monday.</p>
+              <div class="newsletter-input-group">
+                <label for="email-input" class="sr-only">Your email address</label>
+                <input
+                  id="email-input"
+                  type="email"
+                  class="newsletter-input"
+                  placeholder="your@email.com"
+                  autocomplete="email"
+                  aria-label="Email address for newsletter"
+                />
+                <button class="btn-primary" type="button" aria-label="Subscribe to newsletter" style="border-radius:var(--radius-sm);white-space:nowrap;">
+                  Join
+                </button>
+              </div>
+            </div>
+
+            <!-- Tags cloud -->
+            <div class="sidebar-widget">
+              <h3 class="widget-title">Popular Tags</h3>
+              <div class="tags-cloud" role="list">
+                <button class="tag-pill" role="listitem">CSS Grid</button>
+                <button class="tag-pill" role="listitem">Flexbox</button>
+                <button class="tag-pill" role="listitem">Media Queries</button>
+                <button class="tag-pill" role="listitem">clamp()</button>
+                <button class="tag-pill" role="listitem">React</button>
+                <button class="tag-pill" role="listitem">TypeScript</button>
+                <button class="tag-pill" role="listitem">Accessibility</button>
+                <button class="tag-pill" role="listitem">Performance</button>
+                <button class="tag-pill" role="listitem">Popover API</button>
+                <button class="tag-pill" role="listitem">Web Vitals</button>
+              </div>
+            </div>
+
+          </aside><!-- /.sidebar -->
+
+        </div><!-- /.content-grid -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="#" class="nav-logo" aria-label="NovaBlog">Nova<span>Blog</span></a>
+          <p>A frontend-focused publication covering responsive design, CSS architecture, and modern web development.</p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="#">Latest Articles</a></li>
+            <li><a href="#">CSS Deep Dives</a></li>
+            <li><a href="#">React Patterns</a></li>
+            <li><a href="#">Accessibility</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Company</h3>
+          <ul class="footer-links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Write for Us</a></li>
+            <li><a href="#">Sponsorships</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">Legal</h3>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Use</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 NovaBlog. Built with semantic HTML, CSS Grid &amp; pure responsive logic.</span>
+        <div class="social-links" aria-label="Social media links">
+          <a href="#" class="social-link" aria-label="Twitter/X">𝕏</a>
+          <a href="#" class="social-link" aria-label="GitHub">GH</a>
+          <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top" id="scroll-top" aria-label="Scroll back to top">↑</button>
+
+  <!-- ============================================================
+       JAVASCRIPT (Progressive Enhancement)
+       - Hamburger fallback for browsers without Popover API
+       - Scroll-to-top button
+       - Topic chip toggle
+  ============================================================ -->
+  <script>
+    // ---- Hamburger / Mobile menu (JS fallback) ----
+    const hamburger = document.getElementById('hamburger-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const closeBtn   = document.getElementById('menu-close-btn');
+
+    // Detect Popover API support
+    const supportsPopover = HTMLElement.prototype.hasOwnProperty('popover');
+
+    if (!supportsPopover) {
+      // Fallback: manual open/close
+      hamburger.removeAttribute('popovertarget');
+      closeBtn.removeAttribute('popovertarget');
+      mobileMenu.removeAttribute('popover');
+
+      // Style the menu for fallback
+      mobileMenu.style.position = 'fixed';
+      mobileMenu.style.display  = 'flex';
+      mobileMenu.style.transition = 'transform 0.28s cubic-bezier(0.4,0,0.2,1)';
+
+      hamburger.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('open');
+        hamburger.setAttribute('aria-expanded', isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      });
+
+      closeBtn.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+
+      // Close on backdrop click
+      mobileMenu.addEventListener('click', e => {
+        if (e.target === mobileMenu) {
+          mobileMenu.classList.remove('open');
+          hamburger.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        }
+      });
+    } else {
+      // Modern Popover API: sync aria-expanded
+      mobileMenu.addEventListener('toggle', e => {
+        const isOpen = e.newState === 'open';
+        hamburger.setAttribute('aria-expanded', isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      });
+    }
+
+    // Close mobile menu when a link is clicked
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (supportsPopover) {
+          mobileMenu.hidePopover?.();
+        } else {
+          mobileMenu.classList.remove('open');
+          document.body.style.overflow = '';
+        }
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ---- Scroll to top ----
+    const scrollBtn = document.getElementById('scroll-top');
+
+    window.addEventListener('scroll', () => {
+      scrollBtn.classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+
+    scrollBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ---- Topic chip toggle ----
+    document.querySelectorAll('.topic-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.topic-chip').forEach(c => {
+          c.classList.remove('active');
+          c.setAttribute('aria-pressed', 'false');
+        });
+        chip.classList.add('active');
+        chip.setAttribute('aria-pressed', 'true');
+      });
+    });
+
+    // ---- Hamburger icon animation ----
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('is-open');
+    });
+  </script>
+
+</body>
+</html>
