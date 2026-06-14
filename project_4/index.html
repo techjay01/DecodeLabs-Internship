@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaForm | Secure Sign-Up</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <main class="form-page">
+    <div class="form-card">
+
+      <header class="form-header">
+        <h1>Create your account</h1>
+        <p>Architecting trust, one field at a time.</p>
+      </header>
+
+      <form id="signupForm" novalidate>
+
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            placeholder="e.g. Mbamara Joshua"
+            aria-describedby="fullName-error"
+            aria-invalid="false"
+            required
+          />
+          <span class="error-message" id="fullName-error" role="alert"></span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            aria-describedby="email-error"
+            aria-invalid="false"
+            required
+          />
+          <span class="error-message" id="email-error" role="alert"></span>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="At least 8 characters"
+            aria-describedby="password-error password-hint"
+            aria-invalid="false"
+            required
+          />
+          <span class="field-hint" id="password-hint">
+            Must include uppercase, lowercase, a number, and a special character (#?!@$%^&amp;*-).
+          </span>
+          <span class="error-message" id="password-error" role="alert"></span>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            placeholder="Re-enter your password"
+            aria-describedby="confirmPassword-error"
+            aria-invalid="false"
+            required
+          />
+          <span class="error-message" id="confirmPassword-error" role="alert"></span>
+        </div>
+
+        <!-- Terms checkbox -->
+        <div class="form-group checkbox-group">
+          <input
+            type="checkbox"
+            id="terms"
+            name="terms"
+            aria-describedby="terms-error"
+            aria-invalid="false"
+          />
+          <label for="terms">I agree to the Terms &amp; Privacy Policy</label>
+          <span class="error-message" id="terms-error" role="alert"></span>
+        </div>
+
+        <button type="submit" id="submitBtn">Create Account</button>
+
+        <!-- Live region for overall form status -->
+        <div
+          id="formStatus"
+          class="form-status"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+      </form>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
